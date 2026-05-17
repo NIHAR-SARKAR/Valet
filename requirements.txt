@@ -1,0 +1,36 @@
+# PicoClaw MCP Server — Raspberry Pi Zero 2 W Optimized
+# Install: uv pip install --system -r requirements.txt
+
+# Core framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.17
+
+# Official MCP SDK
+mcp>=1.26.0,<2.0.0
+
+# Data & validation
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+
+# Async & scheduling
+httpx>=0.27.0
+apscheduler>=3.10.0
+
+# Logging & monitoring
+structlog>=24.4.0
+psutil>=6.1.0
+
+# Hardware (optional on non-Pi systems)
+# gpiozero>=2.0.0
+# picamera2>=0.3.0
+
+# Google APIs (optional)
+google-auth>=2.36.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.154.0
+
+# Utilities
+python-dotenv>=1.0.0
+aiofiles>=24.1.0
