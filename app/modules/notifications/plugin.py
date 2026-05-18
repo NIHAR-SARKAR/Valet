@@ -12,12 +12,12 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def notifications_create(title: str, body: str, level: str = "info") -> dict:
-        """Create a system notification."""
+        """Creates a system notification via the MCP server—forwarding alerts/messages to connected user interfaces or services."""
         return await service.create(title, body, level)
 
     @mcp.tool()
     async def notifications_list(unread_only: bool = False) -> list[dict]:
-        """List system notifications."""
+        """Lists system notifications through the MCP server, supporting automation and UI workflows."""
         return await service.list_all(unread_only)
 
     @mcp.resource("notifications://recent")

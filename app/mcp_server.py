@@ -9,7 +9,13 @@ import psutil
 logger = get_logger("mcp")
 
 # Create the official FastMCP server instance
-mcp = FastMCP(settings.mcp_server_name)
+mcp = FastMCP(
+    "PicoClaw",
+    instructions="Valet MCP server with tools and resources",
+    stateless_http=True,      # Required for Streamable HTTP
+    json_response=True,       # Recommended for production
+    # streamable_http_path="/"  # Only if mounting at root of path
+)
 
 
 # --- Built-in MCP tools ---

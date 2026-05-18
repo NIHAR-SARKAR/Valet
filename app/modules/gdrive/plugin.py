@@ -12,7 +12,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def gdrive_list_files(folder_id: str = "root", page_size: int = 20) -> dict:
-        """List files in a Google Drive folder."""
+        """Lists files from a Google Drive folder via the MCP server, providing results for workflows and automation integration."""
         return await service.list_files(folder_id, page_size)
 
     @mcp.resource("gdrive://files/{folder_id}")

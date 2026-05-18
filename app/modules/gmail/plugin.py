@@ -15,12 +15,12 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def gmail_list_messages(max_results: int = 10, query: str = "") -> dict:
-        """List recent Gmail messages."""
+        """Lists recent Gmail messages using the MCP server, making message data available for workflows and automation."""
         return await service.list_messages(max_results, query)
 
     @mcp.resource("gmail://inbox")
     async def gmail_inbox_resource() -> str:
-        """Latest inbox messages as a text resource."""
+        """Latest inbox messages/email as a text resource."""
         result = await service.list_messages(max_results=5)
         msgs = result.get("messages", [])
         lines = [f"- {m['subject']} (from {m['sender']})" for m in msgs]

@@ -14,7 +14,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def sensors_snapshot() -> dict:
-        """Get current sensor readings from the device."""
+        """Retrieves current sensor readings using the MCP server, exposing device data for automation and monitoring."""
         return await service.get_sensor_snapshot()
 
     @mcp.resource("sensors://current")

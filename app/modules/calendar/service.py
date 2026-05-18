@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from app.config import settings
 from app.logger import get_logger
 from app.shared.utils import retry
+from app.shared.constants import GOOGLE_CLOUD_SCOPES
 
 logger = get_logger("calendar.service")
 
@@ -12,7 +13,7 @@ def _get_credentials():
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
-    SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
+    SCOPES = GOOGLE_CLOUD_SCOPES
     creds = None
     token_path = Path(settings.google_token_path)
     if token_path.exists():

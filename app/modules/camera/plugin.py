@@ -1,4 +1,4 @@
-"""Camera plugin registration."""
+"""MCP plugin for integrating camera control, enabling snapshot tools, and providing access to the latest image resources."""
 from fastapi import FastAPI
 from .router import router
 
@@ -12,7 +12,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def camera_take_snapshot() -> dict:
-        """Capture a camera snapshot on the Raspberry Pi."""
+        """Captures a camera snapshot via the MCP server, enabling automation and remote image capture tools."""
         return await service.take_snapshot()
 
     @mcp.resource("camera://latest")

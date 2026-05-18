@@ -12,7 +12,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def fs_read_file(path: str) -> str:
-        """Read a text file safely."""
+        """Reads a text file from the filesystem for the MCP server, providing automation-friendly error reporting."""
         result = await service.read_file(path)
         if "error" in result:
             return f"Error: {result['error']}"
@@ -20,7 +20,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def fs_list_directory(path: str = ".") -> str:
-        """List directory contents safely."""
+        """Lists directory contents for the MCP server, enabling file browsing and workflow actions with permission/error handling."""
         result = await service.list_directory(path)
         if "error" in result:
             return f"Error: {result['error']}"
@@ -29,7 +29,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def fs_write_file(path: str, content: str, append: bool = False) -> str:
-        """Write content to a file safely."""
+        """Writes text content to a file via the MCP server, supporting create, overwrite, and append actions with safety checks."""
         result = await service.write_file(path, content, append)
         if "error" in result:
             return f"Error: {result['error']}"

@@ -1,4 +1,4 @@
-"""Calendar plugin registration."""
+"""MCP plugin for integrating Google Calendar functions, providing event listing and event resource access."""
 from fastapi import FastAPI
 from .router import router
 
@@ -12,7 +12,7 @@ def register_mcp(mcp) -> None:
 
     @mcp.tool()
     async def calendar_list_events(max_results: int = 10, days_ahead: int = 7) -> dict:
-        """List upcoming Google Calendar events."""
+        """Lists upcoming events from Google Calendar for the MCP server, returning events as a dictionary for automation or workflow integration."""
         return await service.list_events(max_results, days_ahead)
 
     @mcp.resource("calendar://upcoming")
