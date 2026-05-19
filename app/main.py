@@ -1,39 +1,45 @@
-"""PicoClaw MCP Server main entrypoint.
+"""Valet MCP Server — 404 POST fix."""
 
-Architecture:
-- FastAPI application with modular routers
-- Official MCP SDK (FastMCP) mounted at /mcp via SSE
-- APScheduler for background jobs
-- WebSocket endpoint for real-time streaming
-- SSE endpoint for system events
-"""
 import time
 import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, Depends
-from fastapi.responses import StreamingResponse, JSONResponse
-from starlette.routing import Mount
+from fastapi.responses import StreamingResponse
+import psutil
 
 from app.config import settings
 from app.logger import configure_logging, get_logger
-from app.auth import verify_token, optional_auth
+from app.auth import verify_token
 from app.scheduler import start_scheduler, stop_scheduler
 from app.plugin_loader import load_all_fastapi
 from app.mcp_server import mcp, init_mcp_plugins
 from app.shared.responses import ApiResponse, HealthResponse, MetricsResponse
 from app.shared.hardware import get_cpu_temperature
-from app.shared.security import audit_log
-
-import psutil
 
 configure_logging()
 logger = get_logger("main")
 
-# Track uptime
 _boot_time = time.time()
 _sse_clients: set[asyncio.Queue] = set()
 _ws_clients: set[WebSocket] = set()
+
+
+# ═══════════════════════════════════════════════════════════════════
+# FIX: ASGI wrapper that normalizes empty mount paths to "/"
+# Starlette Mount strips "/mcp" → sub-app sees "" instead of "/"
+# ═══════════════════════════════════════════════════════════════════
+class MCPPathFix:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") in ("http", "websocket"):
+            # When mounted at "/mcp", exact "/mcp" requests give path=""
+            # The MCP app expects path="/" for its root route
+            if scope.get("path") == "":
+                scope["path"] = "/"
+        await self.app(scope, receive, send)
 
 
 @asynccontextmanager
@@ -44,7 +50,11 @@ async def lifespan(app: FastAPI):
     mcp_loaded = init_mcp_plugins()
     app.state.modules_loaded = loaded + mcp_loaded
     logger.info(f"Modules loaded: {app.state.modules_loaded}")
-    yield
+
+    # Run the MCP session manager
+    async with mcp.session_manager.run():
+        yield
+
     logger.info("Shutting down")
     stop_scheduler()
 
@@ -56,11 +66,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Mount MCP SSE app at /mcp
-app.mount(settings.mcp_mount_path, mcp.sse_app())
+# ═══════════════════════════════════════════════════════════════════
+# Mount MCP with the path fix wrapper
+# ═══════════════════════════════════════════════════════════════════
+mcp.settings.streamable_http_path = "/"   # Handle at root of mount
+app.mount("/mcp", MCPPathFix(mcp.streamable_http_app()))
 
 # ------------------------------------------------------------------
-# Health & Metrics
+# Health & Metrics (keep your existing routes)
 # ------------------------------------------------------------------
 @app.get("/health", response_model=ApiResponse[HealthResponse])
 async def health(request: Request):
@@ -89,7 +102,7 @@ async def metrics(_token: str = Depends(verify_token)):
 
 
 # ------------------------------------------------------------------
-# SSE Streaming (system events)
+# SSE Streaming (system events — NOT MCP transport)
 # ------------------------------------------------------------------
 async def event_generator():
     queue: asyncio.Queue = asyncio.Queue()
@@ -131,7 +144,6 @@ async def websocket_endpoint(websocket: WebSocket):
     try:
         while True:
             data = await websocket.receive_text()
-            # Echo with metadata for now; modules can extend
             await websocket.send_json({
                 "type": "echo",
                 "received": data,
@@ -150,7 +162,7 @@ async def websocket_endpoint(websocket: WebSocket):
 async def root():
     return {
         "name": settings.app_name,
-        "mcp_endpoint": f"{settings.mcp_mount_path}/sse",
+        "mcp_endpoint": "/mcp",
         "websocket": "/ws",
         "events": "/events",
         "health": "/health",
@@ -158,9 +170,6 @@ async def root():
     }
 
 
-# ------------------------------------------------------------------
-# Module routers loaded by plugin_loader
-# ------------------------------------------------------------------
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(

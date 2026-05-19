@@ -1,8 +1,8 @@
 #!/bin/bash
-# PicoClaw MCP Server — Raspberry Pi Setup Script
+# Valet MCP Server — Raspberry Pi Setup Script
 set -e
 
-echo "=== PicoClaw MCP Server Setup ==="
+echo "=== Valet MCP Server Setup ==="
 
 # Update system
 echo "[1/6] Updating packages..."

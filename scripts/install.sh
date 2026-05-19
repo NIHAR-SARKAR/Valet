@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install PicoClaw MCP as a systemd service
+# Install Valet MCP as a systemd service
 set -e
 
 SERVICE_NAME="pico-claw-mcp"

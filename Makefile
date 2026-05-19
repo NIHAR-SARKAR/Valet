@@ -1,4 +1,4 @@
-# PicoClaw MCP Server Makefile
+# Valet MCP Server Makefile
 .PHONY: dev install test clean fmt lint
 
 PYTHON := python3
@@ -6,11 +6,11 @@ UV := uv
 
 # Development server (no systemd)
 dev:
-	$(UV) run --with mcp $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+	$(UV) run --with mcp $(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 9000 --reload
 
 # Production server via uvicorn directly
 run:
-	$(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+	$(PYTHON) -m uvicorn app.main:app --host 0.0.0.0 --port 9000 --workers 1
 
 # Install systemd service
 install:

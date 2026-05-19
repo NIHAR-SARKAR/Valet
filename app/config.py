@@ -1,4 +1,4 @@
-"""PicoClaw MCP Server Configuration"""
+"""Valet MCP Server Configuration"""
 
 from pathlib import Path
 from typing import List
@@ -18,9 +18,9 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------------
     # Server
     # ------------------------------------------------------------------
-    app_name: str = Field("PicoClaw MCP", alias="APP_NAME")
+    app_name: str = Field("Valet MCP", alias="APP_NAME")
     host: str = Field("0.0.0.0", alias="HOST")
-    port: int = Field(8000, alias="PORT")
+    port: int = Field(9000, alias="PORT")
     debug: bool = Field(False, alias="DEBUG")
     log_level: str = Field("INFO", alias="LOG_LEVEL")
 
@@ -104,7 +104,7 @@ class Settings(BaseSettings):
     # MCP
     # ------------------------------------------------------------------
     mcp_server_name: str = Field(
-        "PicoClaw",
+        "Valet",
         alias="MCP_SERVER_NAME",
     )
 

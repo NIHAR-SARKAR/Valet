@@ -1,28 +1,28 @@
-# PicoClaw MCP Server
+# Valet MCP Server
 
-A lightweight, modular MCP (Model Context Protocol) server platform built for **Raspberry Pi Zero 2 W** and **PicoClaw** hardware. Runs under system Python with minimal overhead.
+A lightweight, modular MCP (Model Context Protocol) server platform built for **Raspberry Pi Zero 2 W** and **Valet** hardware. Runs under system Python with minimal overhead.
 
 ## Features
 
-| Feature | Status |
-|---------|--------|
-| MCP Tools / Resources / Prompts | ✅ |
-| FastAPI REST API | ✅ |
-| Gmail polling | ✅ |
-| Google Drive file listing | ✅ |
-| Google Calendar event listing | ✅ |
-| Camera snapshots | ✅ |
-| GPIO / sensor monitoring | ✅ |
-| CPU temperature | ✅ |
-| Machine stats (CPU/RAM/disk) | ✅ |
-| Safe file manager | ✅ |
-| Safe reboot / shutdown | ✅ |
-| APScheduler jobs | ✅ |
-| SSE streaming | ✅ |
-| WebSocket streaming | ✅ |
-| Health & metrics endpoints | ✅ |
-| Token auth & audit logging | ✅ |
-| systemd service | ✅ |
+| Feature                         | Status |
+| ------------------------------- | ------ |
+| MCP Tools / Resources / Prompts | ✅     |
+| FastAPI REST API                | ✅     |
+| Gmail polling                   | ✅     |
+| Google Drive file listing       | ✅     |
+| Google Calendar event listing   | ✅     |
+| Camera snapshots                | ✅     |
+| GPIO / sensor monitoring        | ✅     |
+| CPU temperature                 | ✅     |
+| Machine stats (CPU/RAM/disk)    | ✅     |
+| Safe file manager               | ✅     |
+| Safe reboot / shutdown          | ✅     |
+| APScheduler jobs                | ✅     |
+| SSE streaming                   | ✅     |
+| WebSocket streaming             | ✅     |
+| Health & metrics endpoints      | ✅     |
+| Token auth & audit logging      | ✅     |
+| systemd service                 | ✅     |
 
 ## Architecture
 
@@ -71,6 +71,7 @@ nano .env
 ```
 
 **Minimum required changes:**
+
 ```ini
 API_TOKEN=your-very-secret-token-here
 ```
@@ -78,11 +79,13 @@ API_TOKEN=your-very-secret-token-here
 ### 3. Run
 
 **Development:**
+
 ```bash
 make dev
 ```
 
 **Production (systemd):**
+
 ```bash
 make install
 sudo systemctl start pico-claw-mcp
@@ -92,33 +95,39 @@ sudo systemctl status pico-claw-mcp
 ## API Examples
 
 ### Health Check (no auth)
+
 ```bash
-curl http://localhost:8000/health
+curl http://localhost:9000/health
 ```
 
 ### Machine Stats
+
 ```bash
-curl -H "Authorization: Bearer $API_TOKEN"   http://localhost:8000/machine/stats
+curl -H "Authorization: Bearer $API_TOKEN"   http://localhost:9000/machine/stats
 ```
 
 ### Take Camera Snapshot
+
 ```bash
-curl -X POST -H "Authorization: Bearer $API_TOKEN"   http://localhost:8000/camera/snapshot
+curl -X POST -H "Authorization: Bearer $API_TOKEN"   http://localhost:9000/camera/snapshot
 ```
 
 ### List Gmail Messages
+
 ```bash
-curl -H "Authorization: Bearer $API_TOKEN"   "http://localhost:8000/gmail/messages?max_results=5"
+curl -H "Authorization: Bearer $API_TOKEN"   "http://localhost:9000/gmail/messages?max_results=5"
 ```
 
 ### Safe Reboot
+
 ```bash
-curl -X POST -H "Authorization: Bearer $API_TOKEN"   -H "Content-Type: application/json"   -d '{"action":"reboot","delay_seconds":10,"confirmed":true}'   http://localhost:8000/machine/reboot
+curl -X POST -H "Authorization: Bearer $API_TOKEN"   -H "Content-Type: application/json"   -d '{"action":"reboot","delay_seconds":10,"confirmed":true}'   http://localhost:9000/machine/reboot
 ```
 
 ### Read File
+
 ```bash
-curl -H "Authorization: Bearer $API_TOKEN"   "http://localhost:8000/fs/read?path=/home/pi/test.txt"
+curl -H "Authorization: Bearer $API_TOKEN"   "http://localhost:9000/fs/read?path=/home/pi/test.txt"
 ```
 
 ## MCP Examples
@@ -132,7 +141,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 # Or use SSE transport directly
-async with sse_client("http://localhost:8000/mcp/sse") as (read, write):
+async with sse_client("http://localhost:9000/mcp/sse") as (read, write):
     async with ClientSession(read, write) as session:
         await session.initialize()
 
@@ -147,58 +156,60 @@ async with sse_client("http://localhost:8000/mcp/sse") as (read, write):
 
 ### Available MCP Tools
 
-| Tool | Description |
-|------|-------------|
-| `get_system_info` | Basic device info |
-| `get_machine_stats` | CPU, memory, disk, temp |
-| `read_cpu_temperature` | CPU temperature only |
-| `safe_reboot` | Reboot with confirmation |
-| `safe_shutdown` | Shutdown with confirmation |
-| `gmail_list_messages` | List Gmail messages |
-| `gdrive_list_files` | List Drive files |
-| `calendar_list_events` | List Calendar events |
-| `camera_take_snapshot` | Capture image |
-| `sensors_snapshot` | Read all sensors |
-| `fs_read_file` | Read file content |
-| `fs_list_directory` | List directory |
-| `fs_write_file` | Write file content |
-| `notifications_create` | Create notification |
-| `notifications_list` | List notifications |
+| Tool                   | Description                |
+| ---------------------- | -------------------------- |
+| `get_system_info`      | Basic device info          |
+| `get_machine_stats`    | CPU, memory, disk, temp    |
+| `read_cpu_temperature` | CPU temperature only       |
+| `safe_reboot`          | Reboot with confirmation   |
+| `safe_shutdown`        | Shutdown with confirmation |
+| `gmail_list_messages`  | List Gmail messages        |
+| `gdrive_list_files`    | List Drive files           |
+| `calendar_list_events` | List Calendar events       |
+| `camera_take_snapshot` | Capture image              |
+| `sensors_snapshot`     | Read all sensors           |
+| `fs_read_file`         | Read file content          |
+| `fs_list_directory`    | List directory             |
+| `fs_write_file`        | Write file content         |
+| `notifications_create` | Create notification        |
+| `notifications_list`   | List notifications         |
 
 ### Available MCP Resources
 
-| Resource | Description |
-|----------|-------------|
-| `system://health` | System health text |
-| `system://temperature` | CPU temperature text |
-| `gmail://inbox` | Latest inbox messages |
-| `gdrive://files/{folder_id}` | Drive file list |
-| `calendar://upcoming` | Upcoming events |
-| `sensors://current` | Sensor readings |
-| `camera://latest` | Latest snapshot info |
-| `machine://stats` | Machine stats text |
-| `notifications://recent` | Recent notifications |
+| Resource                     | Description           |
+| ---------------------------- | --------------------- |
+| `system://health`            | System health text    |
+| `system://temperature`       | CPU temperature text  |
+| `gmail://inbox`              | Latest inbox messages |
+| `gdrive://files/{folder_id}` | Drive file list       |
+| `calendar://upcoming`        | Upcoming events       |
+| `sensors://current`          | Sensor readings       |
+| `camera://latest`            | Latest snapshot info  |
+| `machine://stats`            | Machine stats text    |
+| `notifications://recent`     | Recent notifications  |
 
 ### Available MCP Prompts
 
-| Prompt | Description |
-|--------|-------------|
-| `debug_system_issue` | Debug a system error log |
-| `review_automation_script` | Review a shell script |
+| Prompt                     | Description              |
+| -------------------------- | ------------------------ |
+| `debug_system_issue`       | Debug a system error log |
+| `review_automation_script` | Review a shell script    |
 
 ## WebSocket & SSE
 
 ### WebSocket (`/ws`)
+
 ```javascript
-const ws = new WebSocket("ws://localhost:8000/ws");
+const ws = new WebSocket("ws://localhost:9000/ws");
 ws.onmessage = (e) => console.log(JSON.parse(e.data));
 ws.send("hello");
 ```
 
 ### SSE (`/events`)
+
 ```javascript
-const es = new EventSource("http://localhost:8000/events", {
-  headers: { "Authorization": "Bearer TOKEN" }
+const es = new EventSource("http://localhost:9000/events", {
+  headers: { Authorization: "Bearer TOKEN" },
 });
 es.onmessage = (e) => console.log(e.data);
 ```
@@ -255,6 +266,7 @@ Create a new folder under `app/modules/my_module/` with:
 ```
 
 **plugin.py template:**
+
 ```python
 from fastapi import FastAPI
 from .router import router
@@ -292,18 +304,21 @@ Add the module name to `app/shared/constants.py` → `ModuleNames` enum.
 ## Troubleshooting
 
 **Permission denied on camera/GPIO:**
+
 ```bash
 sudo usermod -a -G video,gpio pi
 ```
 
 **Service fails to start:**
+
 ```bash
 sudo journalctl -u pico-claw-mcp -n 50 --no-pager
 ```
 
 **Port already in use:**
+
 ```bash
-sudo lsof -i :8000
+sudo lsof -i :9000
 ```
 
 ## License

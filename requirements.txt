@@ -1,4 +1,4 @@
-# PicoClaw MCP Server — Raspberry Pi Zero 2 W Optimized
+# Valet MCP Server — Raspberry Pi Zero 2 W Optimized
 # Install: uv pip install --system -r requirements.txt
 
 # Core framework

@@ -10,11 +10,11 @@ logger = get_logger("mcp")
 
 # Create the official FastMCP server instance
 mcp = FastMCP(
-    "PicoClaw",
+    "Valet",
     instructions="Valet MCP server with tools and resources",
     stateless_http=True,      # Required for Streamable HTTP
     json_response=True,       # Recommended for production
-    # streamable_http_path="/"  # Only if mounting at root of path
+    streamable_http_path="/" 
 )
 
 
