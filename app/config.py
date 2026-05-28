@@ -74,6 +74,28 @@ class Settings(BaseSettings):
     gdrive_folder_id: str = Field("root", alias="GDRIVE_FOLDER_ID")
     calendar_id: str = Field("primary", alias="CALENDAR_ID")
 
+        # ------------------------------------------------------------------
+    # Azure
+    # ------------------------------------------------------------------
+    azure_subscription_id: str = Field(
+        "",
+        alias="AZURE_SUBSCRIPTION_ID",
+    )
+
+    azure_tenant_id: str = Field(
+        "",
+        alias="AZURE_TENANT_ID",
+    )
+
+    azure_client_id: str = Field(
+        "",
+        alias="AZURE_CLIENT_ID",
+    )
+
+    azure_client_secret: str = Field(
+        "",
+        alias="AZURE_CLIENT_SECRET",
+    )
     # ------------------------------------------------------------------
     # Camera
     # ------------------------------------------------------------------
