@@ -67,6 +67,20 @@ app = FastAPI(
 )
 
 # ═══════════════════════════════════════════════════════════════════
+# Normalize bare "/mcp" → "/mcp/" internally (no 307 redirect).
+# Starlette's Mount("/mcp") would otherwise answer a bare "/mcp" with a
+# 307 Temporary Redirect to "/mcp/". Clients whose transport does not
+# follow that redirect on POST (e.g. Goose / Rust rmcp) then fail the
+# discover request. Rewriting the path here handles both forms directly.
+# ═══════════════════════════════════════════════════════════════════
+@app.middleware("http")
+async def _normalize_mcp_slash(request: Request, call_next):
+    if request.scope.get("path") == "/mcp":
+        request.scope["path"] = "/mcp/"
+    return await call_next(request)
+
+
+# ═══════════════════════════════════════════════════════════════════
 # Mount MCP with the path fix wrapper
 # ═══════════════════════════════════════════════════════════════════
 mcp.settings.streamable_http_path = "/"   # Handle at root of mount
