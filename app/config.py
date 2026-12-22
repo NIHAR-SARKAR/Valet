@@ -1,4 +1,4 @@
-"""PicoClaw MCP Server Configuration"""
+"""Valet MCP Server Configuration"""
 
 from pathlib import Path
 from typing import List
@@ -18,9 +18,9 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------------
     # Server
     # ------------------------------------------------------------------
-    app_name: str = Field("PicoClaw MCP", alias="APP_NAME")
+    app_name: str = Field("Valet MCP", alias="APP_NAME")
     host: str = Field("0.0.0.0", alias="HOST")
-    port: int = Field(8000, alias="PORT")
+    port: int = Field(9000, alias="PORT")
     debug: bool = Field(False, alias="DEBUG")
     log_level: str = Field("INFO", alias="LOG_LEVEL")
 
@@ -74,6 +74,28 @@ class Settings(BaseSettings):
     gdrive_folder_id: str = Field("root", alias="GDRIVE_FOLDER_ID")
     calendar_id: str = Field("primary", alias="CALENDAR_ID")
 
+        # ------------------------------------------------------------------
+    # Azure
+    # ------------------------------------------------------------------
+    azure_subscription_id: str = Field(
+        "",
+        alias="AZURE_SUBSCRIPTION_ID",
+    )
+
+    azure_tenant_id: str = Field(
+        "",
+        alias="AZURE_TENANT_ID",
+    )
+
+    azure_client_id: str = Field(
+        "",
+        alias="AZURE_CLIENT_ID",
+    )
+
+    azure_client_secret: str = Field(
+        "",
+        alias="AZURE_CLIENT_SECRET",
+    )
     # ------------------------------------------------------------------
     # Camera
     # ------------------------------------------------------------------
@@ -104,7 +126,7 @@ class Settings(BaseSettings):
     # MCP
     # ------------------------------------------------------------------
     mcp_server_name: str = Field(
-        "PicoClaw",
+        "Valet",
         alias="MCP_SERVER_NAME",
     )
 

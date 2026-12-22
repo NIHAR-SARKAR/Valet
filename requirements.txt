@@ -1,4 +1,4 @@
-# PicoClaw MCP Server — Raspberry Pi Zero 2 W Optimized
+# Valet MCP Server — Raspberry Pi Zero 2 W Optimized
 # Install: uv pip install --system -r requirements.txt
 
 # Core framework
@@ -34,3 +34,9 @@ google-api-python-client>=2.154.0
 # Utilities
 python-dotenv>=1.0.0
 aiofiles>=24.1.0
+
+# Azure SDKs
+azure-identity>=1.15.0
+azure-mgmt-resource>=23.0.0
+azure-mgmt-costmanagement>=4.0.0
+azure-mgmt-cognitiveservices>=13.0.0

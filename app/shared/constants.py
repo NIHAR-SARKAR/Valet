@@ -11,6 +11,7 @@ class ModuleNames(str, Enum):
     MACHINE = "machine"
     FILESYSTEM = "filesystem"
     NOTIFICATIONS = "notifications"
+    AZURE = "azure"
 
 
 DEFAULT_DB_PATH = "pico_claw.db"

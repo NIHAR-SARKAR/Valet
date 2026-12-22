@@ -1,0 +1,5 @@
+# if azure module has any issue :
+
+pip uninstall azure-common azure-core azure-identity azure-mgmt-core azure-mgmt-costmanagement azure-mgmt-resource azure-mgmt-cognitiveservices azure-ai-documentintelligence -y
+
+pip install azure-identity azure-mgmt-resource azure-mgmt-costmanagement azure-mgmt-cognitiveservices
